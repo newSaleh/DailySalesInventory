@@ -690,7 +690,7 @@ function loadAliasStorage(){
 // قراءة مجموعات "دمج عدة موردين تحت اسم واحد" المحفوظة أصلًا من الصفحة الرئيسية (نفس المتصفح) —
 // هذه الصفحة لا تُعدّلها، فقط تطبّقها هنا أيضًا حتى يندمج مثل 0666/0999 حتى لو ظهرا في فرعين مختلفين
 const MERGE_STORAGE_KEY = 'supplierMergeGroups';
-const DEFAULT_MERGE_GROUPS = [{codesText:'666, 999, 418', name:'اتش ار ام'}];
+const DEFAULT_MERGE_GROUPS = [{codesText:'666, 999, 418', name:'اتش ار ام'}, {codesText:'178, 179, 184, 293, 297, 317, 407, 423, 459', name:'دروش العجلان'}];
 function loadMergeGroups(){
   try{
     const raw = localStorage.getItem(MERGE_STORAGE_KEY);
@@ -704,7 +704,7 @@ function loadMergeGroups(){
 // رقم إصدار الإعدادات الافتراضية لمجموعات الدمج — يُرفع هذا الرقم كلما تغيّرت DEFAULT_MERGE_GROUPS.
 // نتحقق من رقم آخر إصدار طُبِّق على هذا الجهاز (رقم صريح، وليس مقارنة محتوى) لتفادي أي مشاكل تطابق
 // نصوص/أرقام تجعل التنبيه يستمر بالظهور رغم أن التحديث طُبِّق فعليًا
-const MERGE_DEFAULTS_VERSION = 2;
+const MERGE_DEFAULTS_VERSION = 3;
 const MERGE_DEFAULTS_APPLIED_KEY = 'mergeDefaultsAppliedVersion';
 function getAppliedMergeDefaultsVersion(){
   try{ return parseInt(localStorage.getItem(MERGE_DEFAULTS_APPLIED_KEY) || '0', 10) || 0; }catch(e){ return 0; }
